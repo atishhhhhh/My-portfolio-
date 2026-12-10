@@ -1,0 +1,650 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a12">
+  <title>TAPFOLIO — Welcome Back</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #090a12;
+      --glass: rgba(255,255,255,0.055);
+      --border: rgba(255,255,255,0.12);
+      --text: #f7f5ff;
+      --muted: #9998ae;
+      --accent: #b7a5ff;
+      --accent2: #82baff;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 15% 15%, rgba(116,88,190,.22), transparent 42%),
+        radial-gradient(ellipse at 85% 80%, rgba(65,116,180,.17), transparent 40%),
+        var(--bg);
+      overflow-x: hidden;
+    }
+
+    .ambient {
+      position: fixed;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: .22;
+      pointer-events: none;
+      animation: float 12s ease-in-out infinite alternate;
+    }
+
+    .ambient.one {
+      background: #8765ff;
+      top: -180px;
+      left: -120px;
+    }
+
+    .ambient.two {
+      background: #3f8dff;
+      bottom: -200px;
+      right: -100px;
+      animation-delay: -5s;
+    }
+
+    @keyframes float {
+      to { transform: translate(70px, 50px) scale(1.2); }
+    }
+
+    .status {
+      height: 42px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: rgba(255,255,255,.75);
+      font-size: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .status-right {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .shell {
+      min-height: calc(100vh - 42px);
+      display: grid;
+      place-items: center;
+      padding: 30px 20px 55px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .layout {
+      width: min(100%, 1020px);
+      display: grid;
+      grid-template-columns: 1fr 430px;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .brand-panel {
+      padding: 20px;
+    }
+
+    .brand {
+      font-family: 'Manrope', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 5px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, #c6b5ff, #718dff);
+      color: #171326;
+      font-size: 20px;
+      box-shadow: 0 8px 30px rgba(140,120,255,.3);
+    }
+
+    .hero {
+      margin-top: 75px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 11px;
+      letter-spacing: 3px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(38px, 5vw, 65px);
+      line-height: 1.12;
+      letter-spacing: -3px;
+      margin-top: 20px;
+      font-weight: 700;
+    }
+
+    .gradient {
+      background: linear-gradient(100deg, #d6caff, #8dbdff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 390px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+      margin-top: 22px;
+    }
+
+    .features {
+      margin-top: 45px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .feature {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.035);
+      border-radius: 30px;
+      color: #c7c3d9;
+      font-size: 12px;
+      backdrop-filter: blur(15px);
+    }
+
+    .login-card {
+      padding: 36px;
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg,
+        rgba(255,255,255,.105),
+        rgba(255,255,255,.035));
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      box-shadow:
+        0 30px 100px rgba(0,0,0,.4),
+        inset 0 1px rgba(255,255,255,.12);
+      animation: appear .8s ease both;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-top {
+      margin-bottom: 30px;
+    }
+
+    .card-top .mini {
+      color: var(--accent);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .card-top h2 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 30px;
+      margin-top: 10px;
+    }
+
+    .card-top p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .field {
+      margin-top: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: #d6d2e5;
+      margin-bottom: 9px;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    input {
+      width: 100%;
+      height: 51px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: rgba(8,9,18,.55);
+      padding: 0 15px;
+      color: white;
+      outline: none;
+      font: inherit;
+      font-size: 13px;
+      transition: .25s;
+    }
+
+    input:focus {
+      border-color: rgba(183,165,255,.8);
+      box-shadow: 0 0 0 4px rgba(183,165,255,.09);
+    }
+
+    input::placeholder {
+      color: #77758b;
+    }
+
+    #password {
+      padding-right: 70px;
+    }
+
+    .show-password {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .forgot {
+      display: block;
+      text-align: right;
+      margin-top: 12px;
+      color: var(--accent);
+      font-size: 12px;
+      text-decoration: none;
+    }
+
+    .login-button {
+      width: 100%;
+      height: 52px;
+      margin-top: 25px;
+      border: none;
+      border-radius: 14px;
+      color: #171326;
+      font: 700 14px 'DM Sans', sans-serif;
+      background: linear-gradient(105deg, #cbbaff, #8ebcff);
+      cursor: pointer;
+      transition: .25s;
+      box-shadow: 0 10px 30px rgba(137,137,255,.2);
+    }
+
+    .login-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 35px rgba(137,137,255,.3);
+    }
+
+    .login-button:disabled {
+      opacity: .6;
+      cursor: wait;
+      transform: none;
+    }
+
+    .message {
+      display: none;
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .message.error {
+      display: block;
+      color: #ffb8c0;
+      background: rgba(255,80,100,.1);
+      border: 1px solid rgba(255,80,100,.2);
+    }
+
+    .message.success {
+      display: block;
+      color: #a9f0cb;
+      background: rgba(70,220,150,.1);
+      border: 1px solid rgba(70,220,150,.2);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 26px 0;
+      color: #77758b;
+      font-size: 11px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .signup {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .signup a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .secure {
+      margin-top: 24px;
+      text-align: center;
+      color: #77758b;
+      font-size: 10px;
+    }
+
+    .footer {
+      position: absolute;
+      bottom: 18px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: #68677b;
+      font-size: 10px;
+      letter-spacing: .5px;
+    }
+
+    @media (max-width: 800px) {
+      .layout {
+        grid-template-columns: 1fr;
+        max-width: 440px;
+        gap: 30px;
+      }
+
+      .brand-panel {
+        padding: 0 5px;
+      }
+
+      .hero {
+        margin-top: 35px;
+      }
+
+      .hero h1 {
+        font-size: 43px;
+      }
+
+      .hero p,
+      .features {
+        display: none;
+      }
+
+      .login-card {
+        padding: 28px 23px;
+      }
+
+      .footer {
+        position: relative;
+        margin-top: 30px;
+        bottom: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="ambient one"></div>
+  <div class="ambient two"></div>
+
+  <div class="status">
+    <span id="status-time">10:09</span>
+    <div class="status-right">
+      <span>●</span>
+      <span>Wi-Fi</span>
+      <span>▰</span>
+    </div>
+  </div>
+
+  <main class="shell">
+    <div class="layout">
+
+      <section class="brand-panel">
+        <div class="brand">
+          <div class="brand-icon">✦</div>
+          TAPFOLIO
+        </div>
+
+        <div class="hero">
+          <div class="eyebrow">Your digital identity</div>
+          <h1>
+            Your world.<br>
+            Your work.<br>
+            <span class="gradient">Your identity.</span>
+          </h1>
+          <p>
+            One personal space for your achievements,
+            creativity, connections and everything you're
+            building.
+          </p>
+
+          <div class="features">
+            <span class="feature">✦ Personal identity</span>
+            <span class="feature">◈ Smart workspace</span>
+            <span class="feature">⌘ Digital sharing</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="login-card">
+        <div class="card-top">
+          <div class="mini">Welcome back</div>
+          <h2>Sign in.</h2>
+          <p>Continue where your next chapter begins.</p>
+        </div>
+
+        <form id="login-form">
+          <div class="field">
+            <label for="email">EMAIL ADDRESS</label>
+            <input
+              id="email"
+              type="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="password">PASSWORD</label>
+            <div class="input-wrap">
+              <input
+                id="password"
+                type="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              >
+              <button
+                class="show-password"
+                type="button"
+                id="toggle-password"
+              >SHOW</button>
+            </div>
+          </div>
+
+          <a href="forgot-password.html" class="forgot">
+            Forgot password?
+          </a>
+
+          <button type="submit" class="login-button" id="login-button">
+            <span id="button-text">Continue to TAPFOLIO →</span>
+          </button>
+
+          <div id="message" class="message" role="alert"></div>
+        </form>
+
+        <div class="divider">NEW TO TAPFOLIO?</div>
+
+        <div class="signup">
+          Don't have an account?
+          <a href="signup.html">Create one</a>
+        </div>
+
+        <div class="secure">
+          ◈ Secure authentication powered by Supabase
+        </div>
+      </section>
+
+    </div>
+
+    <div class="footer">
+      TAPFOLIO © 2026 · DESIGNED FOR WHAT'S NEXT
+    </div>
+  </main>
+
+  <!-- Supabase library must load before config.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src"auth.js"></script>
+
+  <script>
+    const form = document.getElementById("login-form");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const loginButton = document.getElementById("login-button");
+    const buttonText = document.getElementById("button-text");
+    const message = document.getElementById("message");
+
+    function showMessage(text, type = "error") {
+      message.textContent = text;
+      message.className = "message " + type;
+    }
+
+    function setLoading(loading) {
+      loginButton.disabled = loading;
+      buttonText.textContent = loading
+        ? "Signing you in..."
+        : "Continue to TAPFOLIO →";
+    }
+
+    document.getElementById("toggle-password").addEventListener("click", () => {
+      const isPassword = passwordInput.type === "password";
+      passwordInput.type = isPassword ? "text" : "password";
+      document.getElementById("toggle-password").textContent =
+        isPassword ? "HIDE" : "SHOW";
+    });
+
+    function updateStatusTime() {
+      document.getElementById("status-time").textContent =
+        new Intl.DateTimeFormat("en-MY", {
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+          timeZone: "Asia/Kuala_Lumpur"
+        }).format(new Date());
+    }
+
+    updateStatusTime();
+    setInterval(updateStatusTime, 1000);
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      message.className = "message";
+      message.textContent = "";
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!email || !password) {
+        showMessage("Please enter your email and password.");
+        return;
+      }
+
+      if (!window.supabaseClient) {
+        showMessage(
+          "Supabase is not configured. Check config.js and make sure it loads after the Supabase library."
+        );
+        console.error("window.supabaseClient is missing.");
+        return;
+      }
+
+      setLoading(true);
+
+      try {
+        const { data, error } =
+          await window.supabaseClient.auth.signInWithPassword({
+            email,
+            password
+          });
+
+        if (error) {
+          console.error("Supabase login error:", error);
+          showMessage("Login error: " + error.message);
+          alert("SUPABASE ERROR:"+error.message);
+          return;
+        }
+
+        if (!data || !data.user) {
+          showMessage("Login did not return a user. Please try again.");
+          return;
+        }
+
+        showMessage("Login successful. Opening TAPFOLIO...", "success");
+
+        const completed =
+          data.user.user_metadata?.setup_completed === true ||
+          localStorage.getItem("tapfolio_setup_completed") === "true";
+
+        setTimeout(() => {
+          window.location.href = completed
+            ? "intro.html"
+            : "setup.html";
+        }, 700);
+
+      } catch (error) {
+        console.error("Unexpected login error:", error);
+        showMessage("Unexpected error: " + (error.message || "Please try again."));
+      } finally {
+        setLoading(false);
+      }
+    });
+  </script>
+</body>
+</html>

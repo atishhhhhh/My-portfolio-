@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | TAPFOLIO</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #08090c;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .signup-card {
+            width: 85%;
+            max-width: 380px;
+            padding: 30px;
+            background: #17191f;
+            border: 1px solid #333;
+            border-radius: 24px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: 1px solid #444;
+            border-radius: 12px;
+            background: #252831;
+            color: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 12px;
+            background: white;
+            color: black;
+            font-weight: bold;
+        }
+
+        #signup-message {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="signup-card">
+        <h1>Create Account</h1>
+        <p style="text-align:center">Your identity. One tap.</p>
+
+        <form id="signup-form">
+
+            <input
+                type="text"
+                id="signup-name"
+                placeholder="Full name"
+                required
+            >
+
+            <input
+                type="email"
+                id="signup-email"
+                placeholder="Email address"
+                required
+            >
+
+            <input
+                type="password"
+                id="signup-password"
+                placeholder="Password (minimum 6 characters)"
+                minlength="6"
+                required
+                <p id"signup-message"></p>
+            >
+
+            <button type="submit">
+                CREATE MY ACCOUNT
+            </button>
+
+        </form>
+
+        <p id="signup-message"></p>
+
+        <p style="text-align:center">
+            Already registered?
+            <a href="login.html">Log in</a>
+        </p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="auth.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,768 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090914">
+<title>TAPFOLIO — Setup Assistant</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+
+<style>
+:root {
+  --bg:#090914;
+  --glass:rgba(255,255,255,.075);
+  --border:rgba(255,255,255,.12);
+  --text:#f7f5ff;
+  --muted:#aaa8c0;
+  --accent:#b9a7ff;
+  --accent2:#8cbdff;
+  --radius:28px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",
+  "Segoe UI",sans-serif;
+  overflow-x:hidden;
+}
+body:before,body:after{
+  content:"";
+  position:fixed;
+  width:600px;height:600px;
+  border-radius:50%;
+  filter:blur(110px);
+  opacity:.23;
+  pointer-events:none;
+  z-index:-1;
+  animation:float 15s ease-in-out infinite alternate;
+}
+body:before{
+  background:#6552bd;
+  top:-250px;left:-180px;
+}
+body:after{
+  background:#315f9e;
+  bottom:-300px;right:-180px;
+  animation-delay:-6s;
+}
+@keyframes float{
+  from{transform:translate(0,0) scale(1)}
+  to{transform:translate(80px,55px) scale(1.2)}
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.statusbar{
+  height:42px;
+  padding:0 25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:12px;
+  color:#e6e1ff;
+  position:relative;
+  z-index:2;
+}
+.status-right{display:flex;gap:12px;align-items:center}
+.status-app{opacity:.65;letter-spacing:2px;font-size:10px}
+.battery{
+  width:22px;height:11px;
+  border:1px solid #aaa;
+  border-radius:3px;
+  position:relative;
+  padding:2px;
+}
+.battery:after{
+  content:"";position:absolute;right:-4px;top:3px;
+  height:4px;width:2px;background:#aaa;border-radius:2px;
+}
+.battery span{display:block;width:75%;height:100%;
+  background:#b9a7ff;border-radius:1px}
+.shell{
+  width:min(1100px,94%);
+  margin:0 auto;
+  min-height:calc(100vh - 42px);
+  display:flex;
+  flex-direction:column;
+  padding:25px 0 35px;
+}
+.top{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;margin-bottom:35px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:42px;height:42px;border-radius:15px;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,#d5c8ff,#7770c8);
+  color:#171329;font-weight:900;font-size:19px;
+  box-shadow:0 8px 35px #8d79ff44;
+}
+.brand-name{font-weight:700;letter-spacing:2px;font-size:14px}
+.brand-sub{font-size:10px;color:var(--muted);margin-top:4px}
+.step-label{
+  font-size:11px;color:var(--muted);
+  letter-spacing:1.5px;text-transform:uppercase;
+}
+.progress{
+  height:3px;background:#ffffff15;border-radius:10px;
+  overflow:hidden;margin-bottom:35px;
+}
+.progress-fill{
+  height:100%;width:16.66%;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  border-radius:10px;transition:width .5s ease;
+  box-shadow:0 0 15px #b9a7ff88;
+}
+.content{
+  flex:1;display:grid;
+  grid-template-columns:.85fr 1.15fr;
+  gap:55px;align-items:center;
+}
+.intro{padding:15px 0}
+.eyebrow{
+  color:var(--accent);font-size:11px;
+  letter-spacing:3px;text-transform:uppercase;
+  margin-bottom:18px;
+}
+h1{
+  font-size:clamp(38px,6vw,70px);
+  line-height:1.02;letter-spacing:-3px;
+  margin:0 0 20px;font-weight:650;
+}
+.gradient{
+  background:linear-gradient(100deg,#d8ccff,#9dcaff,#f0d6ff);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+}
+.description{
+  color:var(--muted);font-size:15px;
+  line-height:1.8;max-width:390px;
+}
+.privacy{
+  display:flex;gap:9px;align-items:center;
+  margin-top:28px;color:#c4bedb;font-size:12px;
+}
+.panel{
+  background:linear-gradient(145deg,rgba(255,255,255,.105),
+  rgba(255,255,255,.035));
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:clamp(22px,4vw,38px);
+  backdrop-filter:blur(35px) saturate(140%);
+  -webkit-backdrop-filter:blur(35px) saturate(140%);
+  box-shadow:0 30px 100px #0005,inset 0 1px #ffffff15;
+  min-height:460px;
+  position:relative;overflow:hidden;
+}
+.panel:before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(120deg,#ffffff09,transparent 40%);
+  pointer-events:none;
+}
+.panel-content{position:relative;z-index:1}
+.panel h2{font-size:25px;margin:0 0 8px;letter-spacing:-.7px}
+.panel-desc{color:var(--muted);font-size:13px;line-height:1.6;
+  margin:0 0 27px}
+.field{margin:17px 0}
+.field label{
+  display:block;font-size:12px;color:#d4cfe8;
+  margin-bottom:9px;
+}
+.field input,.field select,.field textarea{
+  width:100%;padding:14px 15px;
+  background:#ffffff0b;border:1px solid #ffffff18;
+  border-radius:14px;color:white;outline:none;
+  transition:.25s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:#b9a7ff99;
+  box-shadow:0 0 0 3px #b9a7ff16;
+}
+.field select option{background:#171627;color:white}
+.field textarea{resize:vertical;min-height:85px}
+.field input::placeholder,.field textarea::placeholder{color:#77758c}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.time-preview{
+  padding:20px;border:1px solid #ffffff17;
+  border-radius:18px;background:#ffffff08;margin-top:15px;
+}
+.time-big{font-size:35px;letter-spacing:-1px;font-weight:600}
+.time-small{font-size:12px;color:var(--muted);margin-top:5px}
+.choice-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.choice{
+  border:1px solid #ffffff1c;border-radius:17px;
+  background:#ffffff08;padding:17px;text-align:left;
+  color:white;transition:.25s;
+}
+.choice.active{
+  border-color:#b9a7ff;
+  background:#b9a7ff19;
+  box-shadow:0 0 25px #b9a7ff12;
+}
+.choice-icon{font-size:23px;margin-bottom:12px}
+.choice strong{display:block;font-size:13px}
+.choice small{display:block;color:var(--muted);
+  font-size:11px;margin-top:5px;line-height:1.5}
+.actions{
+  display:flex;justify-content:space-between;gap:12px;
+  margin-top:27px;
+}
+.btn{
+  border:1px solid #ffffff20;border-radius:14px;
+  padding:13px 21px;background:#ffffff0b;color:white;
+  transition:.25s;
+}
+.btn:hover{background:#ffffff18;transform:translateY(-2px)}
+.btn.primary{
+  color:#171329;border:0;font-weight:700;
+  background:linear-gradient(110deg,#d2c5ff,#9dcaff);
+  box-shadow:0 8px 28px #9b8aff30;
+}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.footer{
+  display:flex;justify-content:space-between;
+  color:#77758c;font-size:10px;margin-top:35px;
+}
+.hidden{display:none!important}
+.notice{
+  color:#ffb8c5;font-size:12px;line-height:1.5;
+  margin-top:12px;min-height:18px;
+}
+.welcome-orb{
+  width:155px;height:155px;border-radius:50%;
+  margin:20px auto 25px;
+  background:radial-gradient(circle at 35% 30%,
+  #f1eaff,#b5a1ff 35%,#6964b8 68%,#29234c);
+  box-shadow:0 0 60px #a28aff55,0 0 130px #8a78ff22;
+  animation:breathe 4s ease-in-out infinite alternate;
+}
+@keyframes breathe{
+  to{transform:scale(1.08);box-shadow:0 0 90px #a28aff77}
+}
+@media(max-width:760px){
+  .shell{width:91%;padding-top:15px}
+  .content{grid-template-columns:1fr;gap:20px}
+  .intro{padding:0}
+  h1{font-size:45px}
+  .description{font-size:13px}
+  .panel{min-height:0}
+  .privacy{margin-top:15px}
+  .footer{margin-top:25px}
+}
+@media(max-width:420px){
+  .row{grid-template-columns:1fr}
+  .choice-grid{grid-template-columns:1fr 1fr}
+  .statusbar{padding:0 15px}
+  .panel{padding:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="statusbar">
+  <div>
+    <span id="clock">9:41</span>
+    <span class="status-app">　TAPFOLIO SETUP</span>
+  </div>
+  <div class="status-right">
+    <span>Wi-Fi</span>
+    <span>◉</span>
+    <div class="battery"><span></span></div>
+  </div>
+</div>
+
+<main class="shell">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">T</div>
+      <div>
+        <div class="brand-name">TAPFOLIO</div>
+        <div class="brand-sub">YOUR PERSONAL SPACE</div>
+      </div>
+    </div>
+    <div class="step-label" id="stepLabel">WELCOME · 01 / 06</div>
+  </header>
+
+  <div class="progress">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <section class="content">
+    <div class="intro">
+      <div class="eyebrow" id="eyebrow">A NEW EXPERIENCE</div>
+      <h1 id="mainTitle">Your space.<br><span class="gradient">Your identity.</span></h1>
+      <p class="description" id="mainDescription">
+        Welcome to TAPFOLIO. Let's create a digital space that feels
+        entirely yours.
+      </p>
+      <div class="privacy">
+        <span>✧</span>
+        <span>Your preferences are saved to your account.</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-content">
+
+        <!-- STEP 1 -->
+        <div class="step" data-step="0">
+          <div class="welcome-orb"></div>
+          <h2>Welcome aboard.</h2>
+          <p class="panel-desc">
+            A more personal way to present yourself, connect and create.
+            Your TAPFOLIO experience starts here.
+          </p>
+          <div class="time-preview">
+            <div class="time-small">YOUR LOCAL TIME</div>
+            <div class="time-big" id="welcomeTime">--:--</div>
+            <div class="time-small" id="welcomeZone">Detecting time zone...</div>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step hidden" data-step="1">
+          <h2>Introduce yourself.</h2>
+          <p class="panel-desc">Let's set up your digital identity.</p>
+          <div class="field">
+            <label>DISPLAY NAME</label>
+            <input id="displayName" placeholder="How should we call you?">
+          </div>
+          <div class="field">
+            <label>YOUR BIO</label>
+            <textarea id="bio" placeholder="A little about yourself..."></textarea>
+          </div>
+          <div class="field">
+            <label>SKILLS & INTERESTS</label>
+            <input id="skills" placeholder="Design, coding, photography...">
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>WEBSITE</label>
+              <input id="website" placeholder="https://...">
+            </div>
+            <div class="field">
+              <label>INSTAGRAM</label>
+              <input id="instagram" placeholder="@username">
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step hidden" data-step="2">
+          <h2>Set your time zone.</h2>
+          <p class="panel-desc">
+            TAPFOLIO uses your selected time zone for your clock,
+            dates and scheduling.
+          </p>
+          <div class="field">
+            <label>YOUR TIME ZONE</label>
+            <select id="timezone"></select>
+          </div>
+          <div class="time-preview">
+            <div class="time-small">LIVE LOCAL TIME</div>
+            <div class="time-big" id="zoneTime">--:--:--</div>
+            <div class="time-small" id="zoneDate">Loading date...</div>
+            <div class="time-small" id="zoneOffset"></div>
+          </div>
+          <button class="btn" id="detectZone" style="margin-top:14px;width:100%">
+            ↻ Detect my time zone again
+          </button>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="step hidden" data-step="3">
+          <h2>Make it yours.</h2>
+          <p class="panel-desc">Choose the atmosphere of your workspace.</p>
+          <div class="choice-grid" id="themeChoices">
+            <button class="choice active" data-theme="dark">
+              <div class="choice-icon">🌙</div>
+              <strong>Midnight</strong>
+              <small>Deep, calm and cinematic</small>
+            </button>
+            <button class="choice" data-theme="light">
+              <div class="choice-icon">☀️</div>
+              <strong>Daylight</strong>
+              <small>Clean and minimal</small>
+            </button>
+          </div>
+          <div class="field" style="margin-top:25px">
+            <label>ACCENT COLOUR</label>
+            <div class="choice-grid" id="accentChoices">
+              <button class="choice active" data-accent="lavender">💜 Lavender</button>
+              <button class="choice" data-accent="blue">💠 Glacier blue</button>
+              <button class="choice" data-accent="pink">🌸 Soft rose</button>
+              <button class="choice" data-accent="mint">🌿 Mint</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 5 -->
+        <div class="step hidden" data-step="4">
+          <h2>Choose how you connect.</h2>
+          <p class="panel-desc">
+            Decide how you want to share your digital identity.
+            You can change this later.
+          </p>
+          <div class="choice-grid" id="sharingChoices">
+            <button class="choice active" data-sharing="both">
+              <div class="choice-icon">✧</div>
+              <strong>QR + NFC link</strong>
+              <small>Share through a QR code or compatible NFC tag</small>
+            </button>
+            <button class="choice" data-sharing="qr">
+              <div class="choice-icon">▦</div>
+              <strong>QR only</strong>
+              <small>Share your profile using a QR code</small>
+            </button>
+            <button class="choice" data-sharing="link">
+              <div class="choice-icon">↗</div>
+              <strong>Link only</strong>
+              <small>Share your profile URL</small>
+            </button>
+            <button class="choice" data-sharing="private">
+              <div class="choice-icon">🔒</div>
+              <strong>Keep private</strong>
+              <small>Do not publish your profile yet</small>
+            </button>
+          </div>
+          <p class="panel-desc" style="margin-top:20px">
+            Choosing a sharing method does not automatically publish your
+            profile. You control publication from your dashboard.
+          </p>
+        </div>
+
+        <!-- STEP 6 -->
+        <div class="step hidden" data-step="5">
+          <div class="welcome-orb"></div>
+          <h2>You're all set.</h2>
+          <p class="panel-desc">
+            Your personal workspace is ready. Let's bring your TAPFOLIO
+            experience to life.
+          </p>
+          <div class="time-preview">
+            <div class="time-small">YOUR CONFIGURATION</div>
+            <div id="summaryName" style="font-size:19px;font-weight:650">Your profile</div>
+            <div class="time-small" id="summaryZone"></div>
+            <div class="time-small" id="summaryTheme"></div>
+            <div class="time-small" id="summarySharing"></div>
+          </div>
+        </div>
+
+        <div class="notice" id="message"></div>
+
+        <div class="actions">
+          <button class="btn" id="backBtn" disabled>Back</button>
+          <button class="btn primary" id="nextBtn">Let's begin →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>© TAPFOLIO · LIQUID OS</span>
+    <span>MADE TO FEEL PERSONAL.</span>
+  </footer>
+</main>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const client = window.supabaseClient;
+
+  let currentStep = 0;
+  const totalSteps = 6;
+
+  const settings = {
+    theme: "dark",
+    accent: "lavender",
+    sharing: "both",
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Kuala_Lumpur"
+  };
+
+  const stepInfo = [
+    ["WELCOME · 01 / 06","A NEW EXPERIENCE","Your space.<br><span class='gradient'>Your identity.</span>",
+      "Welcome to TAPFOLIO. Let's create a digital space that feels entirely yours."],
+    ["IDENTITY · 02 / 06","YOUR DIGITAL IDENTITY","Make it <span class='gradient'>personal.</span>",
+      "Create the profile that represents you across your digital world."],
+    ["TIME ZONE · 03 / 06","YOUR WORLD, YOUR TIME","Stay in <span class='gradient'>sync.</span>",
+      "Set your region so your TAPFOLIO clock and dates stay accurate."],
+    ["APPEARANCE · 04 / 06","YOUR PERSONAL SPACE","Set the <span class='gradient'>mood.</span>",
+      "Choose the atmosphere and accent that make your workspace feel right."],
+    ["SHARING · 05 / 06","YOUR CONNECTIONS","Connect <span class='gradient'>your way.</span>",
+      "Choose how you want people to discover your digital identity."],
+    ["COMPLETE · 06 / 06","READY TO LAUNCH","Welcome to <span class='gradient'>your TAPFOLIO.</span>",
+      "Your workspace is ready. Let's get started."]
+  ];
+
+  function updateClock(){
+    const now = new Date();
+    $("clock").textContent = new Intl.DateTimeFormat("en",{
+      hour:"2-digit",minute:"2-digit"
+    }).format(now);
+
+    $("welcomeTime").textContent = new Intl.DateTimeFormat("en",{
+      hour:"2-digit",minute:"2-digit",hour12:true,timeZone:settings.timezone
+    }).format(now);
+
+    $("zoneTime").textContent = new Intl.DateTimeFormat("en",{
+      hour:"2-digit",minute:"2-digit",second:"2-digit",
+      hour12:true,timeZone:settings.timezone
+    }).format(now);
+
+    $("zoneDate").textContent = new Intl.DateTimeFormat("en",{
+      weekday:"long",year:"numeric",month:"long",day:"numeric",
+      timeZone:settings.timezone
+    }).format(now);
+
+    $("welcomeZone").textContent = settings.timezone;
+
+    const parts = new Intl.DateTimeFormat("en",{
+      timeZone:settings.timezone,timeZoneName:"longOffset"
+    }).formatToParts(now);
+    $("zoneOffset").textContent =
+      parts.find(p=>p.type==="timeZoneName")?.value || "";
+  }
+
+  function populateTimezones(){
+    const select = $("timezone");
+    let zones = [];
+
+    try {
+      zones = Intl.supportedValuesOf("timeZone");
+    } catch(e) {
+      zones = [
+        "Asia/Kuala_Lumpur","Asia/Singapore","Asia/Jakarta",
+        "Asia/Bangkok","Asia/Tokyo","Asia/Seoul",
+        "Asia/Kolkata","Europe/London","Europe/Paris",
+        "America/New_York","America/Los_Angeles",
+        "Australia/Sydney","Pacific/Auckland","UTC"
+      ];
+    }
+
+    if (!zones.includes(settings.timezone)) zones.push(settings.timezone);
+    zones.sort();
+
+    select.innerHTML = zones.map(zone =>
+      `<option value="${zone}">${zone.replaceAll("_"," ")}</option>`
+    ).join("");
+
+    select.value = settings.timezone;
+  }
+
+  function showStep(){
+    document.querySelectorAll(".step").forEach(el=>{
+      el.classList.toggle("hidden",Number(el.dataset.step)!==currentStep);
+    });
+
+    $("stepLabel").textContent = stepInfo[currentStep][0];
+    $("eyebrow").textContent = stepInfo[currentStep][1];
+    $("mainTitle").innerHTML = stepInfo[currentStep][2];
+    $("mainDescription").textContent = stepInfo[currentStep][3];
+    $("progressFill").style.width = ((currentStep+1)/totalSteps*100)+"%";
+
+    $("backBtn").disabled = currentStep===0;
+    $("backBtn").style.visibility = currentStep===0?"hidden":"visible";
+    $("nextBtn").textContent =
+      currentStep===totalSteps-1 ? "Enter TAPFOLIO ✦" :
+      currentStep===0 ? "Let's begin →" : "Continue →";
+
+    $("message").textContent = "";
+
+    if(currentStep===5) updateSummary();
+  }
+
+  function updateSummary(){
+    $("summaryName").textContent =
+      $("displayName").value.trim() || "Your profile";
+    $("summaryZone").textContent = "Time zone: "+settings.timezone;
+    $("summaryTheme").textContent =
+      "Appearance: "+settings.theme+" · "+settings.accent;
+    $("summarySharing").textContent =
+      "Sharing: "+settings.sharing;
+  }
+
+  function selectChoice(containerId,attribute,callback){
+    $(containerId).addEventListener("click",event=>{
+      const button = event.target.closest("button[data-"+attribute+"]");
+      if(!button)return;
+
+      $(containerId).querySelectorAll(".choice").forEach(el=>{
+        el.classList.remove("active");
+      });
+      button.classList.add("active");
+      callback(button.dataset[attribute]);
+    });
+  }
+
+  selectChoice("themeChoices","theme",value=>{
+    settings.theme=value;
+  });
+  selectChoice("accentChoices","accent",value=>{
+    settings.accent=value;
+  });
+  selectChoice("sharingChoices","sharing",value=>{
+    settings.sharing=value;
+  });
+
+  $("timezone").addEventListener("change",event=>{
+    settings.timezone=event.target.value;
+    updateClock();
+  });
+
+  $("detectZone").addEventListener("click",()=>{
+    settings.timezone =
+      Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+    $("timezone").value=settings.timezone;
+    updateClock();
+  });
+
+  async function saveSetup(){
+    $("nextBtn").disabled=true;
+    $("nextBtn").textContent="Setting things up...";
+    $("message").textContent="Saving your preferences...";
+
+    try {
+      if(!client) throw new Error("Supabase client not found. Check config.js.");
+
+      const {data:{session},error:sessionError} =
+        await client.auth.getSession();
+
+      if(sessionError) throw sessionError;
+      if(!session) {
+        location.replace("login.html");
+        return;
+      }
+
+      const user=session.user;
+      const profile={
+        id:user.id,
+        display_name:$("displayName").value.trim(),
+        bio:$("bio").value.trim(),
+        skills:$("skills").value.trim(),
+        website:$("website").value.trim(),
+        instagram:$("instagram").value.trim(),
+        updated_at:new Date().toISOString()
+      };
+
+      const {error:profileError}=await client
+        .from("profiles")
+        .upsert(profile,{onConflict:"id"});
+
+      if(profileError) throw profileError;
+
+      const metadata={
+        ...(user.user_metadata || {}),
+        setup_completed:true,
+        timezone:settings.timezone,
+        appearance:settings.theme,
+        accent:settings.accent,
+        sharing_preference:settings.sharing
+      };
+
+      const {error:updateError}=await client.auth.updateUser({
+        data:metadata
+      });
+
+      if(updateError) throw updateError;
+
+      localStorage.setItem("tapfolio_preferences",JSON.stringify(settings));
+      location.replace("dashboard.html");
+
+    } catch(error) {
+      console.error("Setup error:",error);
+      $("message").textContent=error.message ||
+        "Something went wrong. Please try again.";
+      $("nextBtn").disabled=false;
+      $("nextBtn").textContent="Try again";
+    }
+  }
+
+  $("nextBtn").addEventListener("click",()=>{
+    if(currentStep===1 && !$("displayName").value.trim()){
+      $("message").textContent="Please enter your display name.";
+      $("displayName").focus();
+      return;
+    }
+
+    if(currentStep===totalSteps-1){
+      saveSetup();
+      return;
+    }
+
+    currentStep++;
+    showStep();
+  });
+
+  $("backBtn").addEventListener("click",()=>{
+    if(currentStep>0){
+      currentStep--;
+      showStep();
+    }
+  });
+
+  async function start(){
+    if(!client){
+      $("message").textContent="Supabase is not connected. Check config.js.";
+      $("nextBtn").disabled=true;
+      return;
+    }
+
+    const {data:{session},error}=await client.auth.getSession();
+
+    if(error || !session){
+      location.replace("login.html");
+      return;
+    }
+
+    const user=session.user;
+    const metadata=user.user_metadata || {};
+
+    if(metadata.setup_completed){
+      location.replace("dashboard.html");
+      return;
+    }
+
+    $("displayName").value=metadata.full_name || "";
+    populateTimezones();
+    updateClock();
+    showStep();
+
+    // Restore any preferences previously saved on this device.
+    try{
+      const saved=JSON.parse(localStorage.getItem("tapfolio_preferences")||"{}");
+      if(saved.timezone){
+        settings.timezone=saved.timezone;
+        $("timezone").value=saved.timezone;
+      }
+      if(saved.theme) settings.theme=saved.theme;
+      if(saved.accent) settings.accent=saved.accent;
+      if(saved.sharing) settings.sharing=saved.sharing;
+      updateClock();
+    }catch(e){}
+
+    setInterval(updateClock,1000);
+  }
+
+  start();
+})();
+</script>
+</body>
+</html>

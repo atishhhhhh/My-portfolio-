@@ -1,0 +1,529 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #05070D;
+    --blue: #9CC5FF;
+    --white: #F5F8FF;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--background);
+    font-family: 'Manrope', sans-serif;
+}
+
+.intro {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at 50% 50%,
+            #15233B 0%,
+            #080D18 43%,
+            #05070D 100%
+        );
+}
+
+/* LIGHTING */
+
+.ambient {
+    position: absolute;
+    width: 50vw;
+    height: 50vw;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.ambient-one {
+    background: #507FCB;
+    top: -20%;
+    left: -15%;
+}
+
+.ambient-two {
+    background: #719FFF;
+    bottom: -30%;
+    right: -15%;
+}
+
+.intro.started .ambient-one {
+    animation: ambientAppear 8s ease forwards;
+}
+
+.intro.started .ambient-two {
+    animation: ambientAppear 8s 1s ease forwards;
+}
+
+@keyframes ambientAppear {
+    0% { opacity: 0; }
+    40% { opacity: .16; }
+    100% { opacity: .11; }
+}
+
+/* SCENES */
+
+.scene {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.opening-scene {
+    z-index: 5;
+}
+
+.spatial-scene {
+    z-index: 4;
+}
+
+.environment-scene {
+    z-index: 3;
+}
+
+/* LOGO */
+
+.logo-container {
+    position: relative;
+    text-align: center;
+    transform: translateY(35px) scale(.88);
+    opacity: 0;
+}
+
+.logo {
+    color: var(--white);
+    font-size: clamp(35px, 7vw, 76px);
+    font-weight: 600;
+    letter-spacing: .27em;
+    padding-left: .27em;
+
+    text-shadow:
+        0 0 25px rgba(180,210,255,.22),
+        0 8px 40px rgba(0,0,0,.5);
+}
+
+.logo-light {
+    position: absolute;
+    width: 280px;
+    height: 100px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: #8AB9FF;
+    filter: blur(85px);
+    opacity: .2;
+    z-index: -1;
+}
+
+.logo-line {
+    height: 1px;
+    width: 0;
+    margin: 25px auto 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #B5D2FF,
+        transparent
+    );
+}
+
+/* SPATIAL ORB */
+
+.spatial-orb {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    transform-style: preserve-3d;
+}
+
+.orb-core {
+    position: absolute;
+    inset: 25px;
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 30% 25%,
+            #FFFFFF,
+            #C8E0FF 9%,
+            #759FEA 30%,
+            #2B467E 65%,
+            #091426 100%
+        );
+
+    box-shadow:
+        inset -25px -25px 45px rgba(0,0,0,.7),
+        inset 10px 10px 30px rgba(255,255,255,.4),
+        0 0 90px rgba(105,158,255,.35);
+}
+
+.orb-ring {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(190,215,255,.4);
+    border-radius: 50%;
+}
+
+.ring-one {
+    transform: rotateX(68deg);
+}
+
+.ring-two {
+    transform: rotateY(68deg);
+}
+
+.ring-three {
+    transform: rotateX(40deg) rotateY(40deg);
+}
+
+.spatial-light {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    background: #78A9FF;
+    filter: blur(120px);
+    opacity: .16;
+    z-index: -1;
+}
+
+/* GLASS WINDOWS */
+
+.environment-grid {
+    position: relative;
+    width: min(850px, 90vw);
+    height: min(480px, 65vh);
+    perspective: 1200px;
+    transform-style: preserve-3d;
+}
+
+.glass-window {
+    position: absolute;
+    border: 1px solid rgba(211,229,255,.23);
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.13),
+        rgba(255,255,255,.025)
+    );
+
+    backdrop-filter: blur(35px);
+    -webkit-backdrop-filter: blur(35px);
+
+    border-radius: 26px;
+
+    box-shadow:
+        0 25px 80px rgba(0,0,0,.35),
+        inset 0 1px 0 rgba(255,255,255,.2);
+
+    overflow: hidden;
+}
+
+.window-shine {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        120deg,
+        transparent 20%,
+        rgba(255,255,255,.13) 48%,
+        transparent 70%
+    );
+
+    transform: translateX(-120%);
+}
+
+.window-one {
+    width: 56%;
+    height: 70%;
+    left: 22%;
+    top: 15%;
+    transform: translateY(100px) translateZ(-100px);
+}
+
+.window-two {
+    width: 27%;
+    height: 45%;
+    left: 0;
+    top: 25%;
+    transform: translateX(-100px) rotateY(12deg);
+}
+
+.window-three {
+    width: 27%;
+    height: 45%;
+    right: 0;
+    top: 25%;
+    transform: translateX(100px) rotateY(-12deg);
+}
+
+.environment-floor {
+    position: absolute;
+    width: 80vw;
+    height: 100px;
+    bottom: 5%;
+    left: 10%;
+    background: #6396FF;
+    filter: blur(100px);
+    opacity: 0;
+}
+
+/* INTRO TIMELINE */
+
+/* Opening logo: 0 - 4.5 seconds */
+
+.intro.started .opening-scene {
+    animation: logoScene 4.5s ease forwards;
+}
+
+.intro.started .logo-container {
+    animation: logoReveal 2s .8s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+.intro.started .logo-line {
+    animation: lineReveal 1.2s 2.5s ease forwards;
+}
+
+@keyframes logoScene {
+    0%, 82% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes logoReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(35px) scale(.88);
+        filter: blur(12px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes lineReveal {
+    to { width: 170px; }
+}
+
+/* Orb: 3 - 6 seconds */
+
+.intro.started .spatial-scene {
+    animation: spatialScene 3.5s 3s ease forwards;
+}
+
+.intro.started .spatial-orb {
+    animation: orbMotion 3.5s 3s cubic-bezier(.16,1,.3,1) both;
+}
+
+@keyframes spatialScene {
+    0%, 20% { opacity: 0; }
+    45%, 75% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes orbMotion {
+    0% {
+        transform: translateY(90px) scale(.35) rotateY(-35deg);
+        filter: blur(15px);
+    }
+
+    55% {
+        transform: translateY(0) scale(1) rotateY(0);
+        filter: blur(0);
+    }
+
+    100% {
+        transform: translateY(-25px) scale(1.12) rotateY(20deg);
+        filter: blur(8px);
+    }
+}
+
+/* Spatial home reveal: 5.5 - 9 seconds */
+
+.intro.started .environment-scene {
+    animation: environmentReveal 3.5s 5.5s ease forwards;
+}
+
+.intro.started .window-one {
+    animation: windowMain 2s 5.7s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+.intro.started .window-two {
+    animation: windowSideLeft 2s 6s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+.intro.started .window-three {
+    animation: windowSideRight 2s 6s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+.intro.started .window-shine {
+    animation: shine 1.5s 7s ease forwards;
+}
+
+.intro.started .environment-floor {
+    animation: floorReveal 2s 6s ease forwards;
+}
+
+@keyframes environmentReveal {
+    0% { opacity: 0; }
+    30%, 100% { opacity: 1; }
+}
+
+@keyframes windowMain {
+    from {
+        opacity: 0;
+        transform: translateY(100px) translateZ(-100px) scale(.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) translateZ(0) scale(1);
+    }
+}
+
+@keyframes windowSideLeft {
+    to {
+        opacity: 1;
+        transform: translateX(0) rotateY(12deg);
+    }
+}
+
+@keyframes windowSideRight {
+    to {
+        opacity: 1;
+        transform: translateX(0) rotateY(-12deg);
+    }
+}
+
+@keyframes shine {
+    to { transform: translateX(120%); }
+}
+
+@keyframes floorReveal {
+    to { opacity: .12; }
+}
+
+/* CONTROLS */
+
+.skip-button {
+    position: absolute;
+    right: 35px;
+    bottom: 35px;
+    z-index: 10;
+
+    padding: 12px 19px;
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 30px;
+
+    background: rgba(255,255,255,.07);
+    color: #E8F0FF;
+
+    font-family: inherit;
+    font-size: 12px;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+.skip-button:hover {
+    background: rgba(255,255,255,.16);
+    transform: translateY(-3px);
+}
+
+.skip-button span {
+    margin-left: 8px;
+}
+
+.intro-progress {
+    position: absolute;
+    z-index: 10;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: rgba(255,255,255,.08);
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0;
+    background: #B5D3FF;
+}
+
+/* LANDSCAPE */
+
+@media (orientation: landscape) {
+    .logo {
+        letter-spacing: .35em;
+    }
+
+    .environment-grid {
+        width: min(950px, 85vw);
+    }
+}
+
+/* PORTRAIT */
+
+@media (max-width: 600px) {
+    .spatial-orb {
+        transform: scale(.75);
+    }
+
+    .environment-grid {
+        height: 360px;
+        width: 94vw;
+    }
+
+    .glass-window {
+        border-radius: 18px;
+    }
+
+    .window-one {
+        width: 68%;
+        left: 16%;
+    }
+
+    .window-two, .window-three {
+        width: 23%;
+        height: 35%;
+        top: 33%;
+    }
+
+    .skip-button {
+        right: 20px;
+        bottom: 25px;
+    }
+
+    .logo {
+        font-size: 34px;
+        letter-spacing: .18em;
+        padding-left: .18em;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-delay: 0ms !important;
+    }
+}

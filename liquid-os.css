@@ -1,0 +1,295 @@
+:root{
+    --os-bg:#090a13;
+    --os-accent: #a78bfa;
+    --os-accent2: #83baff;
+    --os-text:#f8f7ff;
+    --os-muted:#a7a7bd;
+    --os-glass: rgba(255,255,255,.075);
+    --os-border: rgba(255,255,255,.14);
+    --os-blur:28px;
+    --os-radius:25px;
+}
+body.liquid-os{
+    background:
+    radia-gradient(ellipse at 10% 5%,rgba(125,85,255,2),transparent 38%),
+    radial-gradient(ellipse at 90% 35%,rgba(58,145,255,.13),transparent 36%),
+    var(--os-bg);
+    color:var(--os-text);
+    min-height:100vh;
+    transition:background .4s ease,color .4s ease;
+
+}
+.os-ambient{
+    position:fixed;
+    width:330px;
+    height:330px;
+    border-radius:50%;
+    filter:blur(105px);
+    pointer-events:none;
+    opacity:.2;
+    z-index:-1;
+    animation:osFloat 16s ease-in-out infinite alternate;
+
+}
+
+.os-ambient.one{
+    background:var(--os-accent);
+    top:5%;
+    left:-150px;
+}
+.os-ambient.two{
+    background:var(--os-accent2);
+    right:-150px;
+    bottom:5%;
+    animation-delay:-8s;
+}
+@keyframes osFloat {
+    to{transform:translate(65px,50px)scale(1.2);}
+
+    
+}
+.os-glass{
+    background:linear-gradient(
+        145deg,
+        rgba(255,255,255,.12),
+        rgba(255,255,255,.035)
+    );
+    border:1px solid var(--os-border);
+    border-radius:var(--os-radius);
+    backdrop-filter:blur(var(--os-blur))saturate(160%);
+    -webkit-backdrop-filter:blur(var(--os-blur)) saturate(160%);
+    box-shadow:
+    inset 0 1px 0
+    rgba(255,255,255,.12);
+
+}
+.os-status{
+    position:relative;
+    z-index:5;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:13 px 22px;
+    font-size:13 px;
+    font-weight:650;
+    color:var(--os-text);
+}
+.os-status-right{
+    display:flex;
+    align-items:center;
+    gap:11px;
+}
+.os-icon-button{
+    display:inline-flex;
+    align-items:center;
+    width:43px;
+    height:43px;
+    border-radius:15px;
+    border:1px solid var(--os-border);
+    background:var(--os-glass);
+    color:var(--os-text);
+    cursor:pointer;
+    transition:transform .2s,background.2s;
+}
+.os-icon-button:hover{
+    transform:translateY(-2px);
+    background:rgba(255,255,255,.14);
+}
+.os-control-trigger{
+    display:flex;
+    align-items:centre;
+    gap:9px;
+    padding:11px 16px;
+    border-radius:16px;
+    background:var(--os-text);
+    cursor:pointer;
+    backdrop-filter:blur(20px);
+
+}
+.os-control-panel{
+    position:fixed;
+    z-index:1000;
+    top:65px;
+    right:18px;
+    width:min(390px,calc(100vw-24px));
+    padding:22px;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(-12px)
+    scale(.97);
+    transition:.25s ease;
+
+}
+.os-control-pannel-open{
+    opacity:1;
+    visibility:vissible;
+    transform:translateY(0) scale(1);
+
+}
+.os-pannel-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+
+}
+.os-control-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:11px;
+
+}
+.os-control-title{
+    min-height:85px;
+    padding:14px;
+    text-align:left;
+    border-radius:18px;
+    border:1px solid var(--os-border);
+    background:rgba(255,255,255,.055);
+    color:var(--os-text);
+    cursor:pointer;
+    transition:.2s;
+
+}
+os-control-title.active{
+    background:linear-gradient(135deg,var(--os-accent),#6c797d);
+    border-color:transparent;
+}
+.os-control-title strong{
+    display:block;
+    margin-top:10px;
+    font-size:13px;
+}
+.os control-title span{
+    font-size:21px;
+}
+.os-setting{
+    margin-top:20px;
+}
+.os-setting label{
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    margin-bottom:10px;
+    color:var(--os-muted);
+}
+os-range{
+    width:100%;
+    accent-color:var(--os-accent);
+    cursor:pointer;
+
+}
+.os-colour{
+    width:30px;
+    height:30px;
+    border:2px solid transparent;
+    cursor:pointer;
+}
+.os-colour.selected{
+    outline:2px solid white;
+    outline-offset:3px;
+}
+.os-dock{
+    position:fixed;
+    z-index:500;
+    bottom:19px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding:11px;
+    border-radius:25px;
+    background:rgba(23,23,40,.75);
+    border:1px solid var(--os-border);
+    backdrop-filter:blur(30px);
+    -webkit-backdrop-filter:blur(30px);
+    box-shadow:0 15px 55px #0006;
+}
+.os-dock button{
+    width:49px;
+    height:49px;
+    border-radius:17px;
+    border:1px solid #ffffff15;
+    background:rgba(255,255,255,.09);
+    color:white;
+    font-size:21px;
+    cursor:pointer;
+    transition:.2s;
+}
+.os-dock button:hover{
+    transform:translateY(-7px)
+    scale(1.07);
+    background:rgba(255,255,255,.2);
+}
+.os-notification{
+    position:fixed;
+    z-index:1200;
+    bottom:95px;
+    left:50%;
+    transform:translate(-50%,15px);
+    padding:13px 19px;
+    border-radius:16px;
+    background:#25243beF;
+    border:1px solid var(--os-border);
+    color:white;
+    opacity:0;
+    pointer-events:none;
+    transition:.25s;
+
+}
+.os-notification.show{
+    opacity:1;
+    transform:translate(-50%,0);
+}
+body.os-focus .os-ambient{
+    opacity:.08;
+
+}
+body.os-focus .os-dock{
+    opacity:.35;
+    transition:opacity.3s;
+}
+body.os-light{
+    --os-bg:#e9eaf5;
+    --os-text:#17172b;
+    --os-muted:#5e6077;
+    --os-glass:rgba(255,255,255,.55);
+    --os-border:rgba(40,40,70,.88);
+}
+body.os-light .os-control-panel{
+    background:rgba(240,240,255,.88);
+}
+body.os-light .os-control-title{
+    color:#17172b;
+
+}
+body.os-reduced-motion*,
+body.os-reduced-motion*::before,
+body.os-reduced-motion*::after{
+ animation:none!important;
+ transition:none!important;
+ scroll-behaviour:auto!important;
+}
+@media(max-width:600px){
+    .os-control-panel{
+        top:60px;
+        right:12px;
+    }
+    .os-dock{
+        bottom:12px;
+        gap:5px;
+        padding:8px;
+    }
+    .os-dock button{
+        width:43px;
+        height:43px;
+        font-size:18px;
+    }
+}
+@media(prefers-reduced-motion:reduce)
+{
+    .os-ambient{
+        animation:none;
+    }
+}
