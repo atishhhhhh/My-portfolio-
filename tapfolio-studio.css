@@ -1,0 +1,180 @@
+#tapfolioStudio{
+    --studio-accent:#a78bfa;
+    color:#f8f7ff;
+    padding:25px;
+    max-width:1150px;
+    margin:auto;
+    font-family:inherit;
+}
+.studio-header,
+.studio-project-heading{
+    display:flex;
+    align-items:centre;
+    justify-content:space-between;
+    gap:20px;
+    margin-bottom:25px;
+
+}
+.studio-kicker{
+    color:#aaa5c5;
+    font-size:10px;
+    letter-spacing:2px;
+    font-weight:700;
+}
+.studio-header h1 span{
+color:var(--studio-accent);
+}
+.studio-header p{
+    color:#aaa8bd;
+}
+.studio-card{
+    background:linear-gradient(145deg,#ffffff13,#ffffff05);
+     border:1px solid #ffffff19;
+     border-radius:23px;
+     padding:22px;
+     backdrop-filter:blue(22px);
+     -webkit-backdrop-filter:blur(22px);
+     box-shadow:0 15px 45px #0002;
+}
+.studio-stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-bottom:18px;
+}
+.studio-stats small{
+    font-size:10px;
+    color:#aaa8bd;
+    letter-spacing:1px;
+
+}
+.studio-stats h2{
+    font-size:32px;
+    margin:12px 0 0;
+
+}
+.studio-create{
+    margin-bottom:30px;
+}
+.studio-create h2{
+.studio-project-heading h2,
+.studio-analystic h2{
+font-size:22px;
+margin:12px 0 18px;
+}
+#tapfolioStudio input,
+#tapfolioStudio textarea,
+#taprolioStudio select{
+    box-sizing:border-box;
+    width:100%;
+    padding:14px;
+    border-radius:13px;
+    border:1px solid #ffffff20;
+    background:#ffffff0b;
+    color:white;
+    outline:none;
+    font:inherit;
+    margin:6px 0;
+}
+#tapfolioStudio
+select option{
+    background:#171727;
+    color:white;
+}
+#tapfolioStudio textarea{
+    min-height:85px;
+    resize:vertical;
+}
+.studio-form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+.studio-button{
+    border:0;
+    background:var(--studio-accent);
+    color:#171266;
+    border-radius:13px;
+    padding:13px 18px;
+    font-weight:750;
+    cursor:pointer;
+}
+.studio-project-heading input{
+    max-width:230px;
+}
+.studio-project-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:15px;
+    margin-bottom:25px;
+}
+.studio-project{
+    background:linear-gradient(145deg,#ffffff12,#ffffff05);
+    border:1px solid #ffffff19;
+    border-radius:22px;
+    padding:20px;
+    min-width:0;
+}
+.studio-project h3{
+    font-size:19px;
+    overflow-wrap:anywhere;
+}
+.studio-project p{
+    color:#aaa8bd;
+    font-size:19px;
+    line-height:1.6;
+    overflow-wrap:anywhere;
+}
+.studio-tag{
+    display:inline-block;
+    font-size:10px;
+    padding:6px 10px;
+    border-radius:20px;
+    background:#a78bfa20;
+    color:#cbbaff;
+    margin:3px 3px 3px 0;
+}
+.studio-project-actions{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:15px;
+
+}
+.studio-project-actions button{
+    padding:9px 12px;
+    border-radius:10px;
+    background:#ffffff10;
+    border:1px solid #ffffff15;
+    border-radius:20px;
+    margin:14px 0;
+    overflow:hidden;
+}
+.studio-progress div{
+    height:100%;
+    background:linear-gradient(90dev,#a78bfa,#83baff);
+
+}
+.studio-insight-row{
+    display:flex;
+    justify-content:space-between;
+    padding:13px 0;
+    border-bottom:1px solid #ffffff15;
+    font-size:13px;
+}
+@media(max-width:650px){
+    #tapfolioStudio{padding:16px}
+    .studio-stats
+     {grid-template-columns:11fr 1fr}
+     .studio-project-grid
+     {grid-template-columns:1fr}
+     .studio-header
+     {align-items:flex-start;flex-direction:column}
+     .studio-project-heading
+     {align-items:flex-start;flex-direction:column}
+     .studio-project-heading input{max-width:none}
+      
+
+
+    }
+}

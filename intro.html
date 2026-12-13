@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#05070D">
+
+    <title>TAPFOLIO intro</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="intro.css">
+</head>
+
+<body>
+
+    <main class="intro" id="intro">
+
+        <!-- Ambient lighting -->
+
+        <div class="ambient ambient-one"></div>
+        <div class="ambient ambient-two"></div>
+
+        <!-- Opening scene -->
+
+        <section class="scene opening-scene">
+
+            <div class="logo-container">
+                <div class="logo-light"></div>
+
+                <h1 class="logo">
+                    TAPFOLIO
+                </h1>
+
+                <div class="logo-line"></div>
+            </div>
+
+        </section>
+
+
+        <!-- Spatial transition -->
+
+        <section class="scene spatial-scene">
+
+            <div class="spatial-orb">
+                <div class="orb-core"></div>
+                <div class="orb-ring ring-one"></div>
+                <div class="orb-ring ring-two"></div>
+                <div class="orb-ring ring-three"></div>
+            </div>
+
+            <div class="spatial-light"></div>
+
+        </section>
+
+
+        <!-- Glass environment -->
+
+        <section class="scene environment-scene">
+
+            <div class="environment-grid">
+
+                <div class="glass-window window-one">
+                    <div class="window-shine"></div>
+                </div>
+
+                <div class="glass-window window-two">
+                    <div class="window-shine"></div>
+                </div>
+
+                <div class="glass-window window-three">
+                    <div class="window-shine"></div>
+                </div>
+
+            </div>
+
+            <div class="environment-floor"></div>
+
+        </section>
+
+
+        <!-- Skip control -->
+
+        <button class="skip-button" id="skip-intro" type="button">
+            Skip intro
+            <span>↗</span>
+        </button>
+
+        <!-- Progress indicator -->
+
+        <div class="intro-progress">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+    </main>
+
+
+    <!-- Supabase authentication -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="intro.js"></script>
+
+</body>
+</html>

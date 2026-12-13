@@ -1,0 +1,897 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a14">
+
+  <title>TAPFOLIO — Personal Space</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Existing styles -->
+  <link rel="stylesheet" href="dashboard.css">
+
+  <!-- Liquid OS -->
+  <link rel="stylesheet" href="liquid-os.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'DM Sans', sans-serif;
+      background: #090a14;
+      color: #f8f7ff;
+      min-height: 100vh;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .dashboard-shell {
+      width: min(1250px, 94%);
+      margin: auto;
+      padding: 15px 0 125px;
+    }
+
+    .top-navigation {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding: 15px 0 28px;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+    }
+
+    .logo span {
+      color: #ae9aff;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .glass-button {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 14px;
+      padding: 11px 15px;
+      color: white;
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(25px,5vw,45px);
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 90% 5%,#9a7aff55,transparent 40%),
+        radial-gradient(circle at 10% 100%,#528dff30,transparent 40%),
+        linear-gradient(135deg,#25213f,#101628);
+      border: 1px solid rgba(255,255,255,.12);
+      margin-bottom: 25px;
+    }
+
+    .hero-label {
+      color: #c7baff;
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px,5vw,51px);
+      letter-spacing: -2.5px;
+      margin: 15px 0 8px;
+    }
+
+    .hero p {
+      color: #c1bfd4;
+      line-height: 1.7;
+      max-width: 550px;
+    }
+
+    .clock {
+      font-size: clamp(38px,7vw,66px);
+      font-weight: 300;
+      letter-spacing: -3px;
+      margin-top: 25px;
+    }
+
+    .date {
+      font-size: 13px;
+      color: #c2bfd6;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 32px 0 15px;
+    }
+
+    .section-heading h2 {
+      font-size: 19px;
+      margin: 0;
+    }
+
+    .muted {
+      color: #9996b0;
+      font-size: 12px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4,minmax(0,1fr));
+      gap: 14px;
+    }
+
+    .glass-card {
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.11);
+      border-radius: 23px;
+      padding: 22px;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      min-width: 0;
+    }
+
+    .stat-icon {
+      font-size: 25px;
+      margin-bottom: 15px;
+    }
+
+    .stat-label {
+      color: #aaa8bd;
+      font-size: 13px;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 800;
+      margin-top: 7px;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 16px;
+    }
+
+    .project-item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 15px 0;
+      border-bottom: 1px solid rgba(255,255,255,.09);
+    }
+
+    .project-item:last-child {
+      border-bottom: 0;
+    }
+
+    .project-symbol {
+      width: 45px;
+      height: 45px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: #a78bfa22;
+      font-size: 21px;
+    }
+
+    .project-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .project-info strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .project-info small {
+      display: block;
+      margin-top: 5px;
+      color: #9996b0;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 10px;
+    }
+
+    .quick-action {
+      min-height: 95px;
+      border-radius: 17px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.1);
+      color: white;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .quick-action:hover {
+      background: rgba(167,139,250,.18);
+      transform: translateY(-3px);
+    }
+
+    .quick-action span {
+      display: block;
+      font-size: 24px;
+      margin-bottom: 9px;
+    }
+
+    .dock {
+      position: fixed;
+      z-index: 500;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 25px;
+      background: rgba(25,24,43,.85);
+      border: 1px solid rgba(255,255,255,.16);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      box-shadow: 0 15px 50px #0007;
+    }
+
+    .dock button {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.09);
+      border: 1px solid rgba(255,255,255,.1);
+      color: white;
+      font-size: 21px;
+      cursor: pointer;
+    }
+
+    .dock button:active {
+      transform: scale(.92);
+    }
+
+    .control-panel {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      top: 65px;
+      right: 15px;
+      width: min(370px,calc(100vw - 30px));
+      padding: 22px;
+      border-radius: 25px;
+      background: rgba(27,26,47,.96);
+      border: 1px solid rgba(255,255,255,.16);
+      backdrop-filter: blur(25px);
+    }
+
+    .control-panel.open {
+      display: block;
+    }
+
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 10px;
+    }
+
+    .control-tile {
+      min-height: 75px;
+      border-radius: 16px;
+      color: white;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      cursor: pointer;
+    }
+
+    .control-tile.active {
+      background: linear-gradient(130deg,#a78bfa,#718ce9);
+    }
+
+    .control-tile span {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .control-tile strong {
+      font-size: 12px;
+    }
+
+    .accent-list {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .accent {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .accent.selected {
+      outline: 2px solid white;
+      outline-offset: 3px;
+    }
+
+    .notification {
+      position: fixed;
+      z-index: 1200;
+      bottom: 90px;
+      left: 50%;
+      transform: translate(-50%,15px);
+      opacity: 0;
+      pointer-events: none;
+      background: #28263f;
+      padding: 13px 20px;
+      border-radius: 15px;
+      transition: .25s;
+      white-space: nowrap;
+    }
+
+    .notification.show {
+      opacity: 1;
+      transform: translate(-50%,0);
+    }
+
+    .footer {
+      text-align: center;
+      color: #77758e;
+      font-size: 12px;
+      padding: 30px 0;
+    }
+
+    body.os-light {
+      background: #e9eaf5;
+      color: #17172b;
+    }
+
+    body.os-light .glass-card {
+      background: rgba(255,255,255,.65);
+      border-color: rgba(40,40,70,.13);
+    }
+
+    body.os-light .glass-button {
+      color: #17172b;
+      border-color: #0002;
+    }
+
+    @media(max-width:850px) {
+      .stats-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+      }
+
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width:480px) {
+      .dashboard-shell {
+        width: 92%;
+      }
+
+      .hero {
+        padding: 24px;
+      }
+
+      .nav-actions {
+        gap: 5px;
+      }
+
+      .glass-button {
+        padding: 9px;
+        font-size: 12px;
+      }
+
+      .glass-card {
+        padding: 17px;
+      }
+
+      .dock {
+        gap: 5px;
+      }
+
+      .dock button {
+        width: 42px;
+        height: 42px;
+      }
+    }
+  </style>
+</head>
+
+<body class="liquid-os">
+
+  <!-- SUPABASE CLIENT -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+
+  <!-- STATUS BAR -->
+  <div class="os-status">
+    <span id="osClock">09:41</span>
+    <div class="os-status-right">
+      <span>●</span>
+      <span>Wi-Fi</span>
+      <button class="os-control-trigger glass-button"
+        id="controlTrigger">☷ Control Centre</button>
+    </div>
+  </div>
+
+  <!-- MAIN DASHBOARD -->
+  <main class="dashboard-shell">
+
+    <header class="top-navigation">
+      <div class="logo">TAP<span>FOLIO</span></div>
+
+      <div class="nav-actions">
+        <button class="glass-button" id="profileButton">
+          ◉ Profile
+        </button>
+        <button class="glass-button" id="signOutButton">
+          ↗ Sign out
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-label">YOUR PERSONAL DIGITAL SPACE</div>
+
+      <h1>Welcome back, <span id="userName">Creator</span>.</h1>
+
+      <p>
+        Your identity, achievements, ideas and projects.
+        Everything important, beautifully organised.
+      </p>
+
+      <div class="clock" id="mainClock">09:41:00</div>
+      <div class="date" id="mainDate">Loading date...</div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <div class="section-heading">
+      <h2>Your overview</h2>
+      <span class="muted">Personal workspace</span>
+    </div>
+
+    <section class="stats-grid">
+
+      <article class="glass-card">
+        <div class="stat-icon">✧</div>
+        <div class="stat-label">Achievements</div>
+        <div class="stat-value" id="achievementCount">0</div>
+        <div class="muted">Saved achievements</div>
+      </article>
+
+      <article class="glass-card">
+        <div class="stat-icon">⌘</div>
+        <div class="stat-label">Projects</div>
+        <div class="stat-value" id="projectCount">0</div>
+        <div class="muted">Creative work</div>
+      </article>
+
+      <article class="glass-card">
+        <div class="stat-icon">◎</div>
+        <div class="stat-label">Goals completed</div>
+        <div class="stat-value" id="goalCount">0</div>
+        <div class="muted">Personal milestones</div>
+      </article>
+
+      <article class="glass-card">
+        <div class="stat-icon">◈</div>
+        <div class="stat-label">Connections</div>
+        <div class="stat-value" id="contactCount">0</div>
+        <div class="muted">Networking contacts</div>
+      </article>
+
+    </section>
+
+    <!-- PROJECTS + ACTIONS -->
+    <section class="main-grid">
+
+      <div>
+        <div class="section-heading">
+          <h2>Recent projects</h2>
+        </div>
+
+        <div class="glass-card" id="recentProjects">
+          <div class="project-item">
+            <div class="project-symbol">✦</div>
+            <div class="project-info">
+              <strong>No projects yet</strong>
+              <small>Your next idea starts here.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-heading">
+          <h2>Quick actions</h2>
+        </div>
+
+        <div class="glass-card">
+          <div class="quick-grid">
+
+            <button class="quick-action" data-section="projects">
+              <span>＋</span>
+              New project
+            </button>
+
+            <button class="quick-action" data-section="vault">
+              <span>✧</span>
+              Achievement
+            </button>
+
+            <button class="quick-action" data-section="goals">
+              <span>◎</span>
+              New goal
+            </button>
+
+            <button class="quick-action" data-section="ai">
+              <span>✳</span>
+              AI workspace
+            </button>
+
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <footer class="footer">
+      TAPFOLIO · YOUR SPACE, YOUR STORY.
+    </footer>
+
+  </main>
+
+  <!-- CONTROL CENTRE -->
+  <aside class="control-panel" id="controlPanel">
+
+    <div style="display:flex;justify-content:space-between;margin-bottom:20px">
+      <strong>Control Centre</strong>
+      <button class="glass-button" id="closeControl">✕</button>
+    </div>
+
+    <div class="control-grid">
+      <button class="control-tile active" id="appearanceButton">
+        <span>◐</span>
+        <strong>Dark appearance</strong>
+      </button>
+
+      <button class="control-tile" id="focusButton">
+        <span>◎</span>
+        <strong>Focus mode</strong>
+      </button>
+
+      <button class="control-tile" id="motionButton">
+        <span>✧</span>
+        <strong>Reduce motion</strong>
+      </button>
+
+      <button class="control-tile" id="resetButton">
+        <span>↺</span>
+        <strong>Reset settings</strong>
+      </button>
+    </div>
+
+    <div style="margin-top:20px">
+      <label for="intensitySlider">Interface intensity</label>
+      <input type="range" id="intensitySlider"
+        min="40" max="100" value="100" style="width:100%">
+    </div>
+
+    <div style="margin-top:20px">
+      <label>Accent colour</label>
+      <div class="accent-list">
+        <button class="accent selected" data-accent="#a78bfa"
+          style="background:#a78bfa"></button>
+        <button class="accent" data-accent="#83baff"
+          style="background:#83baff"></button>
+        <button class="accent" data-accent="#f0a6ca"
+          style="background:#f0a6ca"></button>
+        <button class="accent" data-accent="#8ee0c1"
+          style="background:#8ee0c1"></button>
+        <button class="accent" data-accent="#f5c76d"
+          style="background:#f5c76d"></button>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- FLOATING DOCK -->
+  <nav class="dock">
+    <button data-section="overview" title="Home">⌂</button>
+    <button data-section="passport" title="Passport">✧</button>
+    <button data-section="vault" title="Achievements">▣</button>
+    <button data-section="projects" title="Projects">⌘</button>
+    <button data-section="ai" title="AI">✳</button>
+    <button data-section="settings" title="Settings">⚙</button>
+  </nav>
+
+  <div class="notification" id="notification"></div>
+
+  <!-- EXISTING AUTHENTICATION -->
+  <script src="auth.js"></script>
+
+  <!-- DASHBOARD SCRIPT -->
+  <script src="dashboard.js"></script>
+
+  <!-- LIQUID OS SCRIPT -->
+  <script>
+  (() => {
+    "use strict";
+
+    const $ = id => document.getElementById(id);
+
+    const defaults = {
+      theme: "dark",
+      focus: false,
+      motion: false,
+      intensity: 100,
+      accent: "#a78bfa"
+    };
+
+    let settings;
+
+    try {
+      settings = {
+        ...defaults,
+        ...JSON.parse(localStorage.getItem("tapfolio_os_settings") || "{}")
+      };
+    } catch {
+      settings = { ...defaults };
+    }
+
+    function save() {
+      localStorage.setItem(
+        "tapfolio_os_settings",
+        JSON.stringify(settings)
+      );
+      apply();
+    }
+
+    function apply() {
+      document.body.classList.toggle(
+        "os-light",
+        settings.theme === "light"
+      );
+
+      document.body.classList.toggle(
+        "os-focus",
+        settings.focus
+      );
+
+      document.body.classList.toggle(
+        "os-reduced-motion",
+        settings.motion
+      );
+
+      document.documentElement.style.setProperty(
+        "--tap-accent",
+        settings.accent
+      );
+
+      document.documentElement.style.setProperty(
+        "--os-blur",
+        `${Math.round(settings.intensity * .28)}px`
+      );
+
+      $("appearanceButton").classList.toggle(
+        "active", settings.theme === "dark"
+      );
+
+      $("appearanceButton").querySelector("strong").textContent =
+        settings.theme === "dark" ? "Dark appearance" : "Light appearance";
+
+      $("focusButton").classList.toggle("active", settings.focus);
+      $("motionButton").classList.toggle("active", settings.motion);
+
+      $("intensitySlider").value = settings.intensity;
+
+      document.querySelectorAll("[data-accent]").forEach(button => {
+        button.classList.toggle(
+          "selected",
+          button.dataset.accent === settings.accent
+        );
+      });
+    }
+
+    function notify(message) {
+      const element = $("notification");
+      element.textContent = message;
+      element.classList.add("show");
+
+      clearTimeout(notify.timer);
+      notify.timer = setTimeout(() => {
+        element.classList.remove("show");
+      }, 2200);
+    }
+
+    function updateClock() {
+      const timezone =
+        localStorage.getItem("tapfolio_timezone") ||
+        "Asia/Kuala_Lumpur";
+
+      try {
+        const now = new Date();
+
+        $("mainClock").textContent =
+          new Intl.DateTimeFormat("en-MY", {
+            timeZone: timezone,
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: false
+          }).format(now);
+
+        $("mainDate").textContent =
+          new Intl.DateTimeFormat("en-MY", {
+            timeZone: timezone,
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+          }).format(now);
+
+        $("osClock").textContent =
+          new Intl.DateTimeFormat("en-MY", {
+            timeZone: timezone,
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+          }).format(now);
+
+      } catch (error) {
+        console.error("Timezone error:", error);
+      }
+    }
+
+    $("controlTrigger").addEventListener("click", () => {
+      $("controlPanel").classList.toggle("open");
+    });
+
+    $("closeControl").addEventListener("click", () => {
+      $("controlPanel").classList.remove("open");
+    });
+
+    $("appearanceButton").addEventListener("click", () => {
+      settings.theme = settings.theme === "dark" ? "light" : "dark";
+      save();
+      notify("Appearance updated");
+    });
+
+    $("focusButton").addEventListener("click", () => {
+      settings.focus = !settings.focus;
+      save();
+      notify("Focus mode updated");
+    });
+
+    $("motionButton").addEventListener("click", () => {
+      settings.motion = !settings.motion;
+      save();
+      notify("Motion settings updated");
+    });
+
+    $("resetButton").addEventListener("click", () => {
+      settings = { ...defaults };
+      save();
+      notify("Settings restored");
+    });
+
+    $("intensitySlider").addEventListener("input", event => {
+      settings.intensity = Number(event.target.value);
+      apply();
+    });
+
+    $("intensitySlider").addEventListener("change", () => {
+      save();
+      notify("Intensity saved");
+    });
+
+    document.querySelectorAll("[data-accent]").forEach(button => {
+      button.addEventListener("click", () => {
+        settings.accent = button.dataset.accent;
+        save();
+        notify("Accent colour changed");
+      });
+    });
+
+    document.addEventListener("click", event => {
+      if (
+        !$("controlPanel").contains(event.target) &&
+        !$("controlTrigger").contains(event.target)
+      ) {
+        $("controlPanel").classList.remove("open");
+      }
+    });
+
+    // Feature navigation
+    function navigate(section) {
+      if (window.TAPFOLIO_FEATURES?.navigate) {
+        window.TAPFOLIO_FEATURES.navigate(section);
+        return;
+      }
+
+      const tab = document.querySelector(
+        `[data-tab="${section}"], [data-page="${section}"]`
+      );
+
+      if (tab) {
+        tab.click();
+      } else if (section === "overview") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        notify(section + " section is not connected yet");
+      }
+    }
+
+    document.querySelectorAll("[data-section]").forEach(button => {
+      button.addEventListener("click", () => {
+        navigate(button.dataset.section);
+      });
+    });
+
+    // Profile navigation
+    $("profileButton").addEventListener("click", () => {
+      navigate("passport");
+    });
+
+    // Friendly name from local profile
+    const storedName =
+      localStorage.getItem("tapfolio_display_name") ||
+      localStorage.getItem("displayName");
+
+    if (storedName) {
+      $("userName").textContent = storedName;
+    }
+
+    apply();
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    window.TAPFOLIO_LIQUID_OS = {
+      getSettings: () => ({ ...settings }),
+      reset: () => {
+        settings = { ...defaults };
+        save();
+      },
+      notify
+    };
+
+    window.TAPFOLIO_DASHBOARD = {
+      navigate,
+      updateClock
+    };
+
+  })();
+  </script>
+
+</body>
+</html>

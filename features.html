@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090914">
+  <title>TAPFOLIO — Liquid Workspace</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <style>
+    :root {
+      --bg:#090914;
+      --glass:rgba(255,255,255,.075);
+      --border:rgba(255,255,255,.13);
+      --purple:#a78bfa;
+      --blue:#83baff;
+      --text:#f7f6ff;
+      --muted:#aaa9bf;
+    }
+
+    * { box-sizing:border-box; }
+    body {
+      margin:0;
+      color:var(--text);
+      background:
+        radial-gradient(ellipse at 10% 0%,#38266b66,transparent 40%),
+        radial-gradient(ellipse at 95% 40%,#173e7055,transparent 35%),
+        var(--bg);
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;
+      min-height:100vh;
+    }
+
+    button,input,textarea,select { font:inherit; }
+    button { cursor:pointer; color:inherit; }
+
+    .liquid-status {
+      display:flex;justify-content:space-between;
+      padding:14px 24px;font-size:13px;
+      position:sticky;top:0;z-index:10;
+      background:rgba(9,9,20,.65);
+      backdrop-filter:blur(25px);
+    }
+
+    .app-shell {
+      display:grid;grid-template-columns:245px minmax(0,1fr);
+      gap:22px;max-width:1500px;margin:auto;padding:20px;
+    }
+
+    .glass {
+      background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.025));
+      border:1px solid var(--border);
+      backdrop-filter:blur(28px) saturate(150%);
+      -webkit-backdrop-filter:blur(28px) saturate(150%);
+      box-shadow:inset 0 1px rgba(255,255,255,.1),0 20px 60px #0003;
+      border-radius:25px;
+    }
+
+    .sidebar { padding:22px;height:fit-content;position:sticky;top:65px; }
+    .brand { font-size:23px;font-weight:800;letter-spacing:-1px;margin:8px 0 28px; }
+    .brand span { color:var(--purple); }
+
+    .nav-item {
+      display:flex;align-items:center;gap:12px;width:100%;
+      padding:13px 14px;margin:5px 0;border:0;
+      background:transparent;border-radius:15px;text-align:left;
+      color:var(--muted);transition:.2s;
+    }
+    .nav-item.active,.nav-item:hover {
+      color:white;background:linear-gradient(110deg,#a78bfa38,#83baff1c);
+      box-shadow:inset 0 0 0 1px #a78bfa25;
+    }
+
+    main { min-width:0; }
+    .topbar {
+      display:flex;align-items:center;justify-content:space-between;
+      gap:12px;margin-bottom:24px;flex-wrap:wrap;
+    }
+    .eyebrow { color:var(--purple);font-size:12px;letter-spacing:2px;text-transform:uppercase; }
+    h1 { font-size:clamp(29px,5vw,43px);letter-spacing:-2px;margin:7px 0; }
+    h2 { font-size:20px;letter-spacing:-.6px; }
+    p,.muted { color:var(--muted);line-height:1.55; }
+
+    .pill {
+      border:1px solid var(--border);background:#ffffff0c;
+      border-radius:100px;padding:10px 15px;color:white;
+    }
+    .primary {
+      border:1px solid #c4b5fd66;
+      border-radius:15px;padding:12px 17px;
+      background:linear-gradient(120deg,#9474ed,#537fdb);
+      box-shadow:0 8px 25px #8666e733;
+    }
+
+    .page { display:none;animation:appear .35s ease; }
+    .page.active { display:block; }
+    @keyframes appear { from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none} }
+
+    .grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px; }
+    .stats { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0; }
+    .card { padding:20px;min-width:0; }
+    .stat-number { font-size:30px;font-weight:750;margin:10px 0 3px; }
+    .stat-label { font-size:13px;color:var(--muted); }
+    .hero {
+      padding:30px;
+      background:radial-gradient(ellipse at 85% 20%,#a78bfa3b,transparent 40%),var(--glass);
+    }
+    .hero h2 {font-size:clamp(25px,4vw,38px);max-width:600px;line-height:1.15}
+    .row {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .list-item {padding:14px 0;border-bottom:1px solid #ffffff13}
+    .list-item:last-child {border:0}
+    .field {width:100%;padding:13px;margin:7px 0 13px;border:1px solid var(--border);border-radius:13px;background:#ffffff09;color:white;outline:none}
+    .field:focus {border-color:var(--purple)}
+    textarea.field {min-height:100px;resize:vertical}
+    select.field option {background:#151526}
+    .tag {font-size:12px;padding:6px 10px;border-radius:30px;background:#a78bfa20;color:#d5c7ff;display:inline-block}
+    .progress {height:7px;border-radius:10px;background:#ffffff16;overflow:hidden;margin:12px 0}
+    .progress span {display:block;height:100%;background:linear-gradient(90deg,#a78bfa,#83baff);border-radius:10px}
+    .empty {padding:24px;text-align:center;color:var(--muted)}
+    .bottom-dock {display:none}
+    .danger {background:#ff5d6c1b;border:1px solid #ff5d6c44;border-radius:12px;padding:10px}
+    .small {font-size:12px;color:var(--muted)}
+
+    @media(max-width:850px) {
+      .app-shell {grid-template-columns:1fr;padding:12px}
+      .sidebar {position:static;padding:14px}
+      .sidebar nav {display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+      .nav-item {justify-content:center;padding:10px 5px;font-size:12px}
+      .brand {margin:5px 0 12px}
+      .stats {grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:520px) {
+      .grid {grid-template-columns:1fr}
+      .topbar {align-items:flex-start}
+      .sidebar {display:none}
+      .app-shell {padding:12px;padding-bottom:90px}
+      .bottom-dock {
+        display:flex;position:fixed;bottom:12px;left:12px;right:12px;
+        z-index:20;justify-content:space-around;padding:10px 4px;
+        background:#171729d9;backdrop-filter:blur(25px);
+        border:1px solid var(--border);border-radius:22px;
+      }
+      .bottom-dock button {background:none;border:0;padding:8px;font-size:19px}
+    }
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after {animation:none!important;transition:none!important}
+    }
+  </style>
+</head>
+<body>
+  <div class="liquid-status glass">
+    <span id="statusTime">09:41</span>
+    <span>● &nbsp; Wi-Fi &nbsp; ▰</span>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar glass">
+      <div class="brand">TAP<span>FOLIO</span></div>
+      <p class="small">YOUR PERSONAL DIGITAL SPACE</p>
+      <nav id="sideNav">
+        <button class="nav-item active" data-page="overview">◈ Overview</button>
+        <button class="nav-item" data-page="passport">✧ Passport</button>
+        <button class="nav-item" data-page="vault">▣ Achievement Vault</button>
+        <button class="nav-item" data-page="projects">⌘ Projects</button>
+        <button class="nav-item" data-page="goals">◎ Goals</button>
+        <button class="nav-item" data-page="network">♧ Networking</button>
+        <button class="nav-item" data-page="ai">✳ AI Workspace</button>
+        <button class="nav-item" data-page="analytics">◷ Insights</button>
+        <button class="nav-item" data-page="settings">⚙ Settings</button>
+      </nav>
+      <div class="card" style="margin-top:20px">
+        <span class="tag">LIQUID OS 26</span>
+        <p class="small">A space for everything you're building.</p>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">PERSONAL WORKSPACE</div>
+          <h1 id="pageTitle">Overview</h1>
+          <p id="pageSubtitle">Your identity, projects and progress in one place.</p>
+        </div>
+        <button class="pill" id="dateLabel">Today</button>
+      </header>
+
+      <!-- OVERVIEW -->
+      <section class="page active" id="page-overview">
+        <div class="hero glass">
+          <span class="tag">WELCOME TO TAPFOLIO</span>
+          <h2>Your identity.<br>Your work. Your world.</h2>
+          <p>A digital home for your achievements, projects, connections and ambitions.</p>
+          <button class="primary" data-go="passport">Explore my passport ↗</button>
+        </div>
+        <div class="stats">
+          <div class="card glass"><div class="stat-label">Achievements</div><div class="stat-number" id="statAwards">0</div><div class="small">In your vault</div></div>
+          <div class="card glass"><div class="stat-label">Projects</div><div class="stat-number" id="statProjects">0</div><div class="small">Tracked projects</div></div>
+          <div class="card glass"><div class="stat-label">Goals</div><div class="stat-number" id="statGoals">0</div><div class="small">Personal milestones</div></div>
+          <div class="card glass"><div class="stat-label">Connections</div><div class="stat-number" id="statContacts">0</div><div class="small">Networking contacts</div></div>
+        </div>
+        <div class="grid">
+          <div class="card glass">
+            <div class="row"><h2>Quick actions</h2><span class="tag">WORKSPACE</span></div>
+            <div class="list-item"><button class="nav-item" data-go="vault">＋ Add an achievement</button></div>
+            <div class="list-item"><button class="nav-item" data-go="projects">＋ Create a project</button></div>
+            <div class="list-item"><button class="nav-item" data-go="goals">＋ Set a new goal</button></div>
+          </div>
+          <div class="card glass">
+            <h2>Recently updated</h2>
+            <div id="recentActivity" class="empty">Your workspace activity will appear here.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PASSPORT -->
+      <section class="page" id="page-passport">
+        <div class="card glass">
+          <span class="tag">TAPFOLIO PASSPORT</span>
+          <h2>Your journey, documented.</h2>
+          <p>Record events, volunteering, competitions, experiences and milestones.</p>
+          <label>Experience title</label><input class="field" id="passportTitle" placeholder="e.g. International innovation competition">
+          <label>Organisation / location</label><input class="field" id="passportPlace" placeholder="Organisation or location">
+          <label>Date</label><input class="field" id="passportDate" type="date">
+          <label>Description</label><textarea class="field" id="passportDescription" placeholder="What did you learn or accomplish?"></textarea>
+          <button class="primary" id="addPassport">Add to passport</button>
+        </div>
+        <div class="card glass" style="margin-top:16px"><h2>My journey</h2><div id="passportList" class="empty">Your timeline starts here.</div></div>
+      </section>
+
+      <!-- VAULT -->
+      <section class="page" id="page-vault">
+        <div class="card glass">
+          <span class="tag">ACHIEVEMENT VAULT</span><h2>Keep your milestones together.</h2>
+          <label>Achievement title</label><input class="field" id="awardTitle" placeholder="Award or certificate name">
+          <label>Category</label><select class="field" id="awardCategory"><option>Competition</option><option>Academic</option><option>Volunteering</option><option>Leadership</option><option>Other</option></select>
+          <label>Year</label><input class="field" id="awardYear" type="number" placeholder="2026">
+          <label>Details</label><textarea class="field" id="awardDetails" placeholder="Award level, organiser and description"></textarea>
+          <button class="primary" id="addAward">Save achievement</button>
+        </div>
+        <div class="card glass" style="margin-top:16px"><h2>My achievements</h2><div id="awardList" class="empty">Your achievements will appear here.</div></div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="page" id="page-projects">
+        <div class="card glass">
+          <span class="tag">PROJECT STUDIO</span><h2>Everything you're creating.</h2>
+          <label>Project name</label><input class="field" id="projectName" placeholder="Project name">
+          <label>Project description</label><textarea class="field" id="projectDescription" placeholder="What are you building?"></textarea>
+          <label>Status</label><select class="field" id="projectStatus"><option>Planning</option><option>In progress</option><option>Testing</option><option>Completed</option></select>
+          <button class="primary" id="addProject">Create project</button>
+        </div>
+        <div class="card glass" style="margin-top:16px"><h2>Project board</h2><div id="projectList" class="empty">Your projects will appear here.</div></div>
+      </section>
+
+      <!-- GOALS -->
+      <section class="page" id="page-goals">
+        <div class="card glass">
+          <span class="tag">MILESTONE TRACKER</span><h2>Small steps. Big ambitions.</h2>
+          <label>Goal name</label><input class="field" id="goalName" placeholder="What do you want to achieve?">
+          <label>Target date</label><input class="field" id="goalDate" type="date">
+          <button class="primary" id="addGoal">Add goal</button>
+        </div>
+        <div class="card glass" style="margin-top:16px"><h2>My goals</h2><div id="goalList" class="empty">Your next milestone starts here.</div></div>
+      </section>
+
+      <!-- NETWORK -->
+      <section class="page" id="page-network">
+        <div class="card glass">
+          <span class="tag">CONNECTION HUB</span><h2>Keep meaningful connections organised.</h2>
+          <label>Contact name</label><input class="field" id="contactName" placeholder="Name">
+          <label>Organisation</label><input class="field" id="contactOrg" placeholder="School, company or organisation">
+          <label>Contact details (optional)</label><input class="field" id="contactInfo" placeholder="Email or public profile">
+          <label>Follow-up notes</label><textarea class="field" id="contactNotes" placeholder="Where did you meet? What should you follow up on?"></textarea>
+          <button class="primary" id="addContact">Save contact</button>
+        </div>
+        <div class="card glass" style="margin-top:16px"><h2>My connections</h2><div id="contactList" class="empty">Your network starts here.</div></div>
+      </section>
+
+      <!-- AI -->
+      <section class="page" id="page-ai">
+        <div class="hero glass">
+          <span class="tag">TAPFOLIO AI</span><h2>A creative companion for your professional identity.</h2>
+          <p>Draft bios, improve achievement descriptions and brainstorm project summaries.</p>
+        </div>
+        <div class="card glass" style="margin-top:16px">
+          <label>What would you like help writing?</label>
+          <select class="field" id="aiType">
+            <option value="bio">Professional bio</option>
+            <option value="achievement">Achievement description</option>
+            <option value="project">Project summary</option>
+            <option value="introduction">Networking introduction</option>
+          </select>
+          <textarea class="field" id="aiInput" placeholder="Enter your notes or a rough draft..."></textarea>
+          <button class="primary" id="generateDraft">Create writing draft</button>
+          <div id="aiOutput" class="card" style="margin-top:15px;background:#ffffff08">
+            <p>Your draft will appear here.</p>
+          </div>
+          <p class="small">This is a local writing template, not a connected AI service. A secure backend is needed for live AI generation.</p>
+        </div>
+      </section>
+
+      <!-- ANALYTICS -->
+      <section class="page" id="page-analytics">
+        <div class="hero glass">
+          <span class="tag">TAPFOLIO INSIGHTS</span><h2>Your workspace at a glance.</h2>
+          <p>Track the information you've added and your progress over time.</p>
+        </div>
+        <div class="stats">
+          <div class="card glass"><div class="stat-label">Vault entries</div><div class="stat-number" id="analyticsAwards">0</div></div>
+          <div class="card glass"><div class="stat-label">Projects</div><div class="stat-number" id="analyticsProjects">0</div></div>
+          <div class="card glass"><div class="stat-label">Goals</div><div class="stat-number" id="analyticsGoals">0</div></div>
+          <div class="card glass"><div class="stat-label">Connections</div><div class="stat-number" id="analyticsContacts">0</div></div>
+        </div>
+        <div class="card glass">
+          <h2>Privacy note</h2>
+          <p>These are counts of information saved in this browser. They are not profile visitor counts, QR scans or cross-device analytics.</p>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="page" id="page-settings">
+        <div class="card glass">
+          <span class="tag">PERSONALISATION</span><h2>Make this space yours.</h2>
+          <label>Display name</label><input class="field" id="settingName" placeholder="Your display name">
+          <label>Timezone</label>
+          <select class="field" id="settingTimezone">
+            <option value="Asia/Kuala_Lumpur">Kuala Lumpur</option>
+            <option value="Asia/Singapore">Singapore</option>
+            <option value="Asia/Bangkok">Bangkok</option>
+            <option value="Asia/Jakarta">Jakarta</option>
+            <option value="Asia/Kolkata">Kolkata</option>
+            <option value="Asia/Tokyo">Tokyo</option>
+            <option value="Europe/London">London</option>
+            <option value="America/New_York">New York</option>
+            <option value="UTC">UTC</option>
+          </select>
+          <label>Accent colour</label>
+          <select class="field" id="settingAccent">
+            <option value="#a78bfa">Lavender</option>
+            <option value="#83baff">Ocean blue</option>
+            <option value="#f0a6ca">Rose</option>
+            <option value="#8ee0c1">Mint</option>
+          </select>
+          <button class="primary" id="saveSettings">Save preferences</button>
+        </div>
+        <div class="card glass" style="margin-top:16px">
+          <h2>Data controls</h2>
+          <p>Your entries in this first version are saved locally in this browser.</p>
+          <button class="danger" id="exportData">Export my workspace data</button>
+          <p class="small">Export creates a JSON backup. It does not upload your information.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="bottom-dock" id="mobileDock">
+    <button data-page="overview">◈</button>
+    <button data-page="passport">✧</button>
+    <button data-page="vault">▣</button>
+    <button data-page="projects">⌘</button>
+    <button data-page="settings">⚙</button>
+  </div>
+
+  <script src="features.js"></script>
+</body>
+</html>

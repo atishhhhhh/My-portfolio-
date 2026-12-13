@@ -1,0 +1,210 @@
+:root{
+    --tap-accent:#a78bfa;
+    --tap-blue:#83baff;
+    --tap-bg:#090a14;
+    --tap-glass:rgba(255,255,255,.065);
+    --tap-border:rgba(255,255,255,.12);
+
+}
+body{
+    background:var(--tap-bg);
+     color:#f8f7ff;
+
+}
+.tap-dashboard{
+    width:min(1200px,94%);
+    margin: auto;
+    padding:30px 0 125px;
+}
+.tap-topbar{
+    display:flex;
+    align-items:centre;
+    justify-content:space-between;
+    gap:15px;
+    margin-bottom:35px;
+
+}
+.tap-brand{
+    font-size:21px;
+    font-weight:800;
+    letter-spacing:-1px;
+}
+.tap-button{
+    border:1px solid var(--tap-glass);
+    background: var(--tap-glass);
+    color:white;
+    padding:11px 16px;
+    border-radius:14px;
+    cursor:pointer;
+
+}
+.tap-button.primary{
+    background:
+    linear-gradient(120deg,#a78bfa,#6e8ee9);
+    border:0;
+}
+.tap-hero{
+    position:relative;
+    overflow:hidden;
+    padding:36px;
+    border-radius:30px;
+    background:radial-gradient(circle at 90% 10%,#8b72ff55,transparent 40%),
+    linear-gradient(135deg,#24213f,#111629);
+    border: 1px solid var(--tap-border);
+    margin-bottom:25px;
+
+
+}
+.tap-hero h1{
+    font-size: clamp(29px,5vw,48px);
+    letter-spacing: -2px;
+    margin:10 px 0;
+}
+.tap-hero p{
+    color:#c2bfd6;
+    max-width:540px;
+    line-height:1.7;
+}
+.tap-clock{
+    margin-top:28px;
+    font-size:clamp(35px,7vw,65px);
+    font-weight:300;
+    letter-spacing:-3px;
+
+}
+.tap-date{
+    color:#c2bfd6;
+    margin-top:5px;
+}
+.tap-section-title{
+    font-size:19px;
+    margin:32px 0 15px;
+}
+.tap-grid{
+    display:grid;
+    grid-template-columns:
+    repeat(4,minmax(0,1fr));
+    gap:14px;
+}
+.tap-card{
+    padding:22px;
+    border:1px solid var(--tap-glass);
+    border-radius:23px;
+    background:var(--tap-glass);
+    backdrop-filter:blur(22px);
+    -webkit-backdrop-filter:blur(22px);
+    min-width:0;
+    transition:transform.2s,border-color.2s;
+}
+.tap-card:hover{
+    transform:translateY(-4px);
+    border-color:#a78bfa70;
+}
+.tap-card-icon{
+    font-size:24px;
+    margin-bottom:17px;
+}
+.tap-card-label{
+    color:#aaa8bd;
+    font-size:13px;
+}
+.tap-card-value{
+    font-size:27px;
+
+    margin-top:8px;
+    font-weight:750;
+}
+.tap-card-description{
+    font-size:12px;
+    color:#9290a9;
+    margin-top:7px;
+    line-height:1.5;
+}
+.tap-content-grid{
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    gap:16px;
+}
+.tap-project{
+    display:flex;
+    align-items:centre;
+    gap:13px;
+    padding:15px 0;
+    border-bottom:1px solid varv(--tap-border);
+}
+.tap-project:last-child{
+    border-bottom:0;
+}
+.tap-project-icon{
+    width:45px;
+    height:45px;
+    display:grid;
+    place-items:centre;
+    border-radius:15px;
+    background:#a78bfa22;
+    font-size:21px;
+}
+.tap-project-info{
+    flex:1;
+    min-width:0;
+}
+.tap-project-info strong{
+    display:block;
+    font-size:14px;
+}
+.tap-project-small{
+    color:#9996b0;
+}
+.tap-quick-actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+.tap-quick-action- button{
+    min-height:90px;
+    border:1px solid var(--tap-border);
+    border-radius:17px;
+    color:white;
+    background:rgba(255,255,255,.045);
+    cursor:pointer;
+    font-size:13px;
+
+    
+}
+.tap-quick-action button span{
+    display:block;
+    font-size:23px;
+    margin-bottom:9px;
+}
+.tap-bottom-note{
+    text-align:center;
+    color:#77758e;
+    font-size:12px;
+    margin-top:35px;
+
+}
+@media(mas-width:850px){
+    .tap-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+    .tap-conteng-grid{
+        grid-template-columns:1fr;
+    }
+}
+@media(max-width:480px){
+    .tap-hero{
+        padding:25px;
+    }
+    .tap-topbar{
+        align-items:flex-start;
+    }
+    tap-top-actions{
+        flex-wrap:wrap;
+        justify-content : flex-end;
+    }
+    .tap-card{
+        padding:17px;
+    }
+}
+
+
